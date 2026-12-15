@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4d2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>RacikKilat - Ide Masakan dari Isi Kulkas</title>
+<meta name="description" content="Masukkan 3-4 bahan di dapurmu, RacikKilat kasih resep praktis lengkap dengan estimasi kalori dan waktu masak. Dibuat oleh WK Studio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2316a34a'/%3E%3Cpath d='M18 5 8 18h7l-1 9 10-13h-7z' fill='%23d9f99d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2faef;--card:#fff;--ink:#0d2a1a;--mute:#4f6b5a;--line:#cfe6d3;--g:#16a34a;--gd:#0b4d2b;--lime:#c8f560;--soft:#e2f5df;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#07150d;--card:#0e2217;--ink:#eaf7ee;--mute:#92b29f;--line:#1c3a29;--g:#34d070;--gd:#0b4d2b;--soft:#12301f;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;min-height:100vh}
+svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--g);color:var(--lime);display:grid;place-items:center;transform:rotate(-6deg)}
+.favbtn{display:flex;gap:8px;align-items:center;padding:9px 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-weight:600;font-size:.92rem}
+.favbtn b{background:var(--g);color:#fff;border-radius:99px;min-width:22px;padding:0 6px;text-align:center;font-size:.8rem}
+.hero{background:var(--gd);color:#f1fff4;border-radius:36px;padding:clamp(28px,6vw,64px);position:relative;overflow:hidden;margin-top:6px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.hero:before{width:340px;height:340px;right:-90px;top:-110px;background:var(--g);opacity:.55}
+.hero:after{width:200px;height:200px;right:140px;bottom:-110px;background:var(--lime);opacity:.9}
+.hero h1{font-size:clamp(2.4rem,7.5vw,5rem);line-height:.98;letter-spacing:-.04em;font-weight:800;max-width:11ch;position:relative}
+.hero h1 span{display:block;color:var(--lime)}
+.hero p.sub{margin:18px 0 26px;max-width:46ch;color:#bfe8cb;font-size:1.08rem;position:relative}
+.box{background:var(--card);color:var(--ink);border-radius:26px;padding:16px;position:relative;max-width:640px;box-shadow:0 18px 40px -18px #000a}
+.field{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 8px;min-height:56px;border-radius:16px;border:2px solid var(--line);transition:border-color .2s}
+.field:focus-within{border-color:var(--g)}
+.field input{flex:1;min-width:130px;border:0;outline:0;background:none;font:inherit;font-size:1.05rem;color:inherit;padding:8px 4px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--g);color:#fff;font-weight:600;padding:7px 8px 7px 14px;border-radius:99px;animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
+.tag button{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#0003}
+.tag button:hover{background:#0006}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 4px 8px;color:var(--mute);font-size:.9rem}
+.dots{display:flex;gap:5px}.dots i{width:22px;height:6px;border-radius:9px;background:var(--line);transition:background .3s}.dots i.on{background:var(--g)}
+.sug{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.sug button{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:99px;background:var(--soft);font-size:.9rem;font-weight:600;transition:transform .15s,background .15s}
+.sug button:hover{background:var(--lime);color:#0d2a1a;transform:translateY(-2px)}
+.sug button[disabled]{opacity:.35;pointer-events:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.go{flex:1;min-width:190px;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 22px;border-radius:18px;background:var(--g);color:#fff;font-weight:800;font-size:1.1rem;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 0 #0b6b32}
+.go:hover:not([disabled]){transform:translateY(-2px)}
+.go:active:not([disabled]){transform:translateY(4px);box-shadow:0 2px 0 #0b6b32}
+.go[disabled]{background:var(--line);color:var(--mute);box-shadow:none;cursor:not-allowed}
+.dice{display:flex;align-items:center;gap:8px;padding:0 18px;border-radius:18px;border:2px solid var(--line);font-weight:600}
+.dice:hover{border-color:var(--g)}
+.dice:hover svg{animation:spin .5s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hint{color:#e45858;font-size:.9rem;min-height:1.3em;margin:8px 4px 0}
+.hint.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+section#out{padding:44px 0 20px;scroll-margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:20px}
+.bar h2{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;line-height:1.1}
+.pills{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:99px}
+.pills button{padding:8px 15px;border-radius:99px;font-weight:600;font-size:.9rem;transition:background .2s}
+.pills button.on{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s;animation:rise .5s both}
+.card:nth-child(1){border-color:var(--g);border-width:2.5px}
+.card:hover{transform:translateY(-5px) rotate(-.4deg);border-color:var(--g)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.card h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.2}
+.top2{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.hb{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--soft);flex:none;transition:transform .2s}
+.hb:active{transform:scale(1.3)}.hb.on{background:var(--g);color:#fff}.hb.on svg{fill:currentColor}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.st{display:inline-flex;align-items:center;gap:6px;background:var(--soft);padding:6px 12px;border-radius:99px;font-weight:600;font-size:.9rem}
+.mt{height:8px;background:var(--soft);border-radius:9px;overflow:hidden}
+.mt i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--lime));border-radius:9px;transition:width .8s .2s}
+.lbl{font-size:.92rem;color:var(--mute)}
+.lbl b{color:var(--ink)}
+.see{margin-top:auto;display:flex;justify-content:center;align-items:center;gap:8px;padding:12px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700}
+.see:hover{background:var(--g);color:#fff}
+.empty{text-align:center;padding:50px 20px;border:2px dashed var(--line);border-radius:26px;color:var(--mute)}
+.pan{display:grid;place-items:center;padding:56px 0;gap:14px;color:var(--mute)}
+.pan svg{width:70px;height:70px;color:var(--g);animation:wob .45s infinite alternate ease-in-out}
+@keyframes wob{from{transform:rotate(-14deg) translateY(0)}to{transform:rotate(14deg) translateY(-8px)}}
+dialog{border:0;border-radius:30px;padding:0;max-width:560px;width:calc(100% - 28px);background:var(--card);color:var(--ink);max-height:90vh;overflow:auto;box-shadow:0 30px 80px #0008}
+dialog::backdrop{background:#02150a99;backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .3s cubic-bezier(.3,1.4,.5,1)}
+.dh{background:var(--gd);color:#fff;padding:26px 26px 22px;position:relative}
+.dh h3{font-size:1.7rem;letter-spacing:-.03em;line-height:1.1;margin:0 40px 14px 0}
+.dh .st{background:#ffffff1f}
+.cl{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;color:#fff}
+.db{padding:22px 26px 26px}
+.db h4{font-size:1.05rem;margin:0 0 10px}
+.ings{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.ings span{padding:5px 12px;border-radius:99px;border:1.5px solid var(--line);font-size:.9rem}
+.ings span.have{background:var(--g);border-color:var(--g);color:#fff}
+.steps{list-style:none;padding:0;display:grid;gap:8px}
+.steps label{display:flex;gap:12px;align-items:start;padding:12px 14px;border-radius:16px;background:var(--soft);cursor:pointer;transition:opacity .2s}
+.steps input{appearance:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--g);flex:none;margin-top:1px;display:grid;place-items:center;cursor:pointer}
+.steps input:checked{background:var(--g)}
+.steps input:checked:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.steps input:checked~span{text-decoration:line-through;opacity:.55}
+.prog{height:8px;border-radius:9px;background:var(--soft);margin:0 0 14px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--g);transition:width .4s}
+.done{display:none;margin-top:14px;padding:14px;border-radius:16px;background:var(--lime);color:#0d2a1a;font-weight:700;align-items:center;gap:10px}
+.done.show{display:flex;animation:pop .4s}
+footer{margin-top:50px;background:var(--gd);color:#d6f5de;border-radius:36px 36px 0 0;padding:34px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+.wk{display:flex;align-items:center;gap:16px}
+.wk img{width:96px;height:96px;border-radius:20px;object-fit:cover;background:#f8f8f4}
+.wk p{max-width:34ch;font-size:.95rem}.wk b{font-size:1.15rem;color:#fff;display:block}
+.note{font-size:.85rem;color:#9ccfae;max-width:34ch}
+[hidden]{display:none!important}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+footer{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+.addb{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--g);flex:none}
+.aib{display:flex;align-items:center;gap:9px;padding:13px 20px;border-radius:16px;background:var(--lime);color:#0d2a1a;font-weight:800;margin-bottom:18px}
+.aib[disabled]{opacity:.6}
+.share{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;padding:13px;border-radius:14px;border:2px solid var(--g);font-weight:700;color:var(--g)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,40px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-weight:600;opacity:0;transition:.3s;z-index:99;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0);opacity:1}
+@media(max-width:520px){.pills{width:100%;overflow-x:auto}.pills button{white-space:nowrap}.dice{padding:14px 18px;flex:1;justify-content:center}.hero{border-radius:28px}}
+@media(pointer:coarse){.tag button{width:28px;height:28px}.sug button{padding:9px 14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="logo" id="lg"></span>RacikKilat</div>
+    <div style="display:flex;gap:8px"><button class="favbtn" id="ib" hidden></button><button class="favbtn" id="fb" aria-label="Lihat resep favorit"><span id="hi"></span>Favorit <b id="fc">0</b></button></div>
+  </header>
+
+  <div class="hero">
+    <h1>Kulkas isinya itu-itu aja? <span>Racik aja.</span></h1>
+    <p class="sub">Ketik 3-4 bahan yang ada di dapurmu. Dalam sekejap kamu dapat resep praktis lengkap dengan kalori dan waktu masak.</p>
+    <div class="box">
+      <div class="field" id="field"><input id="inp" placeholder="Ketik bahan lalu tekan Enter" autocomplete="off" autocapitalize="none" enterkeyhint="done" aria-label="Bahan masakan"><button class="addb" id="ab" aria-label="Tambah bahan"></button></div>
+      <div class="meta"><span id="cnt">Baru 0 dari 4 bahan</span><span class="dots" id="dots"></span></div>
+      <div class="sug" id="sug"></div>
+      <div class="acts">
+        <button class="go" id="go" disabled><span id="zi"></span>Racik sekarang</button>
+        <button class="dice" id="dice"><span id="di"></span>Acak bahan</button>
+      </div>
+      <p class="hint" id="hint" role="status"></p>
+    </div>
+  </div>
+
+  <section id="out" hidden>
+    <div class="bar">
+      <h2 id="ot">Hasil racikan</h2>
+      <div class="pills" id="pills" role="group" aria-label="Filter resep">
+        <button data-f="all" class="on">Semua</button><button data-f="fast">Di bawah 15 menit</button><button data-f="light">Rendah kalori</button><button data-f="veg">Tanpa daging</button>
+      </div>
+    </div>
+    <button class="aib" id="aib" hidden></button>
+    <div id="res"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="wk">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCADkAOQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6goooqACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKbSUAPoplFAx9FMooEPoptFADqKbRQMdRTaMUCHUU2igB1FNooAdRTaKAHUU2igB1FMpaAHUU3NFADqKZRigB9FMooHYfRTKKAFpKKKAClpKKAPN/iv8UPEfw9u7ZdJ8D3niCzkgMst3CXCwtuI2najdgD+NeUj9su83EHwVACDgg37ZB/7919PD2zXiP7R/wf0/xF4au/FekWUcOuachmn8lMfbIR97cB1ZRyD1wCPTDQHIn9sy6H/MlwH/uIH/43VvSv2tda1y6Fppnw8e+uWGRDbXTyPj1wsZOK+YQ2efWvqn9jeWx/4R3xFHGiLqK3kbStj5mhKfIPpuD/AImm0I9p8Da/q3ibw3b6nrWgzaBfSs4exmJLRgMQCcgHkAHp3ri/ir8XPEvw71XybDwHea1pot1mbUI2kEasScqdqMBjA6nvXqVHPbipGfMCftmXbHnwXb/+DBv/AI3Tz+2XcgceC4D/ANxA/wDxurf7UfwksIdKPjrQ7OO3mhcLqcUK7VkVjgTYHRgSAT3BB7V8wk5qkkI+rPDH7TniXxdeJb6R8NLq+XzFSWS2uHkWIEjJYiPAwOeTX0G+VDEDdgHA9a8q/ZjvLK7+D+lpaKiyW808VyFHJl8wtk+5Vl/DFerZqWM+ddf/AGo/E/hiYRaz8M7jTmYkL9quJIw/0JjwfwrLH7ZV2Rz4Lt8/9f7f/EV7B8d009vhH4mbUo45IktCYt4ztmyBGV9DuIr5i/Z8+FMfxK8Sy3OqxudC0va9yASPtEh+7Fn0OCTjsMd6Yj1jwp+0t4o8Yajb2+mfDW6ubeSdIpbi3mkkSFSwBYkR44Bz17V9Bd8VDZ2Vrp1pFZ2NtDa2sKhY4YUCIg9ABwKmpDOU+JHizW/B+hw3+g+GLnxJcvOIntoCwaNNrEv8qk4yAOnevE7/APa81fS7p7W+8AfZJ0+9FPePG6/UGPNfS+c18lftd+IdN1Xxhpek2nlyXml27i7mXGQXIKxk/wCyBnHbfTQGyP2y7kjnwXB/4MD/APG6fbftgane3C29p4DFzM33Y4bx3Y/gI81y3wZ/ZyvvG8cOveJmn07Q3w0MK/LPeD1GfuJ/tdT29a+q/DXhHw/4Osls9A0i006IDB8lMO/uzfeY+5Jo0Ec78LvHniDx1bX0+u+DrzwyLdoxALgv/pAYHJG5V6YH513JpKKQxaKSigAoo60UAFFFFABRRS0AJRRS0AJTXRZFZHUOjDDKRkEHqDT6SgD4C+LXgdvh94+1TRVQi08z7RZk94H5X8uV+q1ufs9eOR4I+JNibiXZYap/oFzk8DeRsY/R9v4E17N+1t4KGqeF7LxZbRZuNJfyLggcm3kPBP8Auvj/AL7NfJmTwQSD1BB5BqtxH6X96K4v4N+NR4++HmlavI4a8RPs14PSdMBj/wACGG/4FXaVIylrOk2mvaVeaVfxiS0vYXgmU91YEH+dfnp4r8M3fg7xLqWgXwPn2E7QlsffUfdYexXB/Gv0Yr5f/a98FeReaZ4ztYvknAsb0gdHAJjY/Ubl/wCAimmIx/2T/Hf9ieL7rwtdSYtdaTfBk8LcICR/30u4fVRX1x2r82tK1K60bVLPU7KQx3VnMk8Ljs6kEfyr9C/DXi3TvEnhCy8URypFZXNp9qkJPEOBlwf90hgfpQxnhX7XXjcJa6X4KtHJknYX12q9doJESfidzf8AARXrPwb8Cp8P/h9pmlPGEvZU+1XpxyZnAJB/3Rhf+A185/Duzn+N3x9ufEV7Gz6baznUHVuQsUZCwRn6kLkezV9hZJ60MQUdaK8u+Nnxssvhfpn2KzMV14iu0Jt7c8rAp/5ayD09B/EfbNIZU+O/xut/hrpzaVpMkc/iS6jzGh5WzQ/8tXHr/dXv1PHXzT4C/A2fxbcr448bxyzWkshntrW4yWvnJz5smf4M8gfxfTqnwU+Cl98QtTPj3x551zZzy/aIYbjl9QfP33/6Z+g/ix6dfqdFWNQqqFUAAADAA9KYgwFACgKAMAAYAFFLRikMKSlpKAFpBRRQAUUUUAFFFFABRRRQAUtJRQAUUUtAFDXdGtPEWjX2j36B7W+ge3lH+ywxn6jr+Ffnl4k8PXnhPxBqOhX6kXNhO8Dn+9g8MPYjBH1r9G6+Wv2vPBIstW03xlbR4jvl+x3ZA6SqMox+q5H/AAAU0BQ/ZN8c/wBj+K7vwpcy4ttYTzbcE8C4jGcf8CTP/fIr61r82tI1W70LVrPVrCQx3dlOlxC3oynI/Div0R8K+ILXxZ4b03XrIgwX9uk6j+6SOVPuDkfhQxGpiud+IPhC38eeDtV8Oz7QbyEiJz/yzlHKN+DAfhmuiopDPzXu7SfTrqazuo2iuLeRopUbqrqcEfmDXd6F8XL7Q/hLrngVTIWvrhTBKDxFA/My/iVXH++1dN+1R4IPhzx6mvW0e2y11DK2BwtwuBIPxG1vxNeP2H2Rb22a/R5LQSoZ0Q4Zo9w3Ae+M1W4j7L/Zk8EDwt8Oo9UuItt/rjC7fI5WEDES/llv+B165nFVtNltJ9OtJdPKGykhRrcx/dMZUbce2MVw/wAYvi7pvws0Pd+7utbulP2KyJ69vMf0QfqeB3IkZB8Z/jLp/wALtI8mDyrvX7tD9ltCciMdPNk9FHYfxHj1I8Z+C/wdv/ilrD/EHx1LJeafNMZEjlOW1CQHBLekSkYx3xjoK8N17W9T8Ravc6vrF1Jd312/mSyydTnpgdgB0A4Ar1n9nP4xt4I1tfDms3GNA1GQbXc8Wc54D+yNwG9OD61VtBH2MiLGixoqoiAKqqMBQOgA7CloI/GipGHejpRSUALSUUUAFFFFABRRRQAUUUUAFFFFABRRRQAtFFFABXKfFDwXH4/8C6toDBfPni32zH+CdfmQ/mMH2Jrq6OnNAH5pyQS28rwzxtHLGxR0YYKsDgg/Q19Rfsi+OvtWl6l4Mupcy2hN7ZgnrExxIo+jYP8AwM15x+074KHhT4iy6jbxbLHXFN5HgcLLnEq/nhv+B1w3w28Xy+BPHGk+IIy3l20wW4UfxwN8sg/75JP1AqhH6FCimwyxXEMc8EiyRSKHR15DKRkEfhTqkZ45+1UdIX4Wt/aP/H2b2L7Bj73m87vw2b8/hXxqTXu/7Qmu3fxL+LWm+BdIbzEsZFskxypuZCDIx9lGAf8AdauD+NPw4Hw08by6Vb+Y2mzwpcWcj8lkIwwJ9Qwb9KpCPoX9lbxw3iTwNL4euZs3uhv5abuSbd8lD/wE7l+gFcb4N+BviPx98RtY134jyTy2NnfPEd+VOoMjYVUH8MIGOnbgdyPL/gb44/4QP4jabfSy+XYXTfYrznjynIG4/wC621vwNfeB9M5pMDwT9pH4LR+IdHXxR4asY49R0yEJcWsCAC4tlHG1R/Eg6eq8dhXyWBgfWv0vBxXx/wDtKfCD/hDdXPinRLfbomoy/v40HFnOeceyN1Hocj0ppgeh/s0fGQeIbGPwVrtxnVLOP/QZ5G5uYVH3Ce7oPzX6GvfK/NjTr+70q/t9QsLiS2u7aRZYZozhkcHIIr7t+DvxQtPih4Vjvsxxara4i1C2X+CTHDqP7jYyPxHak0B3VGKKKkYUUUUwEoopaAEopaSgAooooAKKKKACiiigApaTFHSgBaKKSgDy79o3wMfGnw3u5baLfqGkH7fb4HLKo/eKPqmT9VFfEgwK/SwhWBVlDKRgg9CPSvgL4veDD4B+IOq6KiFbQSfaLQnvA/K/lyv1WmhH1D+zL46/4Sz4dx6ZcS7r7QnFo+Ty0OMxN+WV/wCAV3fxC8XQ+BPBuq+IpsE2cJMSH/lpKeEX8WI/DNfIP7OfjYeDfiVZpcS7LDVwLC4yeAWP7tj9HwPoxr0T9rbxlLd6lpHgSwLSMGW7uY05LSt8sSfXBJx/tLRbUZX/AGUPCU3iDxJq/j3VczPbs8MMj/x3EnzSP9Qpx/wOvQP2o/A58T+AP7ZtYt19oTm4yBy0DYEg/D5W/wCAmu9+GfgyHwD4I0rQIwvmwRB7lh/HO3zSH8yQPYCujureG8tprW4jWWGdGjkRuQysMEH6g0gPzUJ4xX3V8AfHB8c/DbT7i4l8zUNPH2G7yeSyAbWP+8m0/XNfHHxC8HT+AvGeq+H5wxW0mPkOf+WkLfNG34qR+Oa9C/Zb8cHw34//ALEuZdtjrqCDBPC3C5MZ/H5l/wCBCqYj6j+JnjKLwD4I1XxBJtMlvCVt0P8Ay0mb5UX/AL6IJ9ga4n4I65c/F/4T3Fp4wtDeR730+WeT/l9QAHf7MuQM+qg9a85/as8W3Gu+J9H8AaXumaFkmmjT+O4l+WJPwU5/4HX0J4C8I23gTwhpXh62wRZwBZHH/LSU8u34sSaQz4h+Knw3v/hf4qm0e6LS2j5lsrojieEng/7w6EevsRVT4c/EHU/ht4pttd04mRF/d3VtnC3MJPzIffuD2IFfaXxc+Gln8UfCculSlIb+HM1hdEf6mXHQ/wCy3Qj8eoFfCOq6RfaFqd1pep2z2t7aSGKaF+qMOv8A+vuKd7iP0R8M+I9N8W6DZ65pM4nsryMSRt3HqrDswOQR6itOvi79nz4xn4d65/Y+rzn/AIR7UpAJCx4tJTwJR/sngN7YPavs9GWRQ6sGUjIIOQR6ipsMdSUtFABSZpaSgAooooAKKKKAFpKWkoAKWiigAooooAKKKKACvAP2tvA39q+GrHxbax5uNKfyLkgcmCQ8E/7r4/77Ne/VS13R7TxDot9o98m+1voHt5R/ssMZ+o6/hQB+cCsUIKMVYHIIPINe3fs/6LqHxR+LU/ivxA5vBpm29nlccPPjbEv4Y3Y/2K8g8R6FeeFtf1HRb9dtzYTvBJxw208MPYjBHsa+0v2efA//AAhXw2sTPD5eoar/AKfc5HI3AbFP0TH4k1TEemUUUVIz50/a78DG803TvGdpF+8tCLK8IHWNjmNj9GyP+BivmC2uZrK5hubaRop4HWWN1OCrKcgj8RX6LeKPD9r4r8O6joN6Abe/t3gY4+7kcMPcHBH0r88db0i78Oaxe6RqCFLuxne3lX/aU4OPY9R9apCPbv2dNDvPiT8U9R8c65+/Onubp3K/K11JkIAPRRuIHbC19aV598CvAo8BfDnTrOWPZf3o+3XmeokcAhT/ALq7V/A16DUtjCvC/wBpf4Qf8JVpTeLtEtt2safH/pUUa/NdwKOvu6Dp6jI7CvdKKAPzOHzj2NfU37MfxlW8t4PAfiC6/wBJiG3S7iRv9ag/5YE/3h/D6jjsM8X+0l8HR4N1ZvFWiW+3RNQk/fxoOLOc9vZG6j0OR6V4gkrxSJLFI8ciMGR0OGVhyCD2IqtxH6XUV84/CP8AaksprSDR/H8jQXUYCR6sqFklHbzQOVb/AGgMHvivftL8RaNrsKz6Tq1hfxNyrW1wsmfyNTYZoUUUlAC0lFFABRRRQAUUUtAAKTNLRQAlLRRQAdKSlooAKKWkoA8z8a/ADwr468XR+KNRmvorkeV50EJQRXHlnjflSeQApwegr0sAAYAAA4AHalooAKKKKAEzXm3if4A+EfFvjZPF2om+F35kUklvE6iCdo8Y3AqTyAAcHnFelUUAFFFFABRRiigCnrGj2Ov6XdaVqdtHdWV3GYpoZBw6n/PB7GvHT+yL8PyxIvfECjsPtUfH/kOvbqKAPEj+yP4BxxfeIP8AwJj/APjdafhD9mjwd4L8S2PiHTrzWnu7GQyRrNOhRjgj5gEBPBPevWqKLgFJSmjFACUUtFACUUUUALS4IrM8Q6FH4i0uWwe9v7Bn5S5sbh4ZYmwQGBUjOM9DkH0rwH4Ca9rY+JniLwf4y1zWL7U7ON0tluL6UxkoxEmF3YJKsrA9gCRQB9IDmlII7V81+M7jWfhd8bNAGoeI/EFx4P1OVHSGfUZmWIk7WUndlgjFWweqnBzXpHhbSZfEXxD8S63/AGzrR0TT7tbK0sxqEvkSXKAGd9u7lQxChfu5DcU7Ael9aWvJPFfh678R/GHTdL0zxF4g0+xhsH1HWYbXUZUjYF9sKKAfkLEPnbjhfXmux8eaMtz4J1FIb/U7KawspZbe4tbySORHSMlSzA5foM7s5pAdVikrw79l+61LxN4ZvvEWua7rGpXkV61tGLm+keKNBGpPyE7SSWPJB6CtCbRb74reNH1TQfEWvaP4VscwXF1ZX0iDVZwcEQLnasa4wZAPmOcZ60Aew0uCeAM1S0nS4dHso7K3lupY0zh7m4eeQ59Xckn868n0/Xpvin8XPEvhq91K8tNB8NoI00+zuGga9l3bWeR0IYqDkbQQORQB7IeOoIpQCeleV6l4B1Dwd4w8N6x4T1TWo9Jmv0tdV0p7uW4hMbggSAOWKgNjP1B45rX+MOka14h0jRdF0G/u9NurzV4Q97bMytbRKkjO+R7DA9SQKBHeUuK8Q+Mfhe58D/DLUNa0rxb4vOpWhhCzz6vK2/dIqnK5C9Cegq38LfB0vjP4X6Rq+o+LfF8ep38Ds9zDrEo2tvYAhCSvAA4xQM9jPHWjvXAfB/RtZ0jwvqej+Ib27v7y21W6hN3O777iM7Srhic4KkdDx+FeUzw6wP2k4/BQ8V+JV0FwLg239pzZ2/ZzJs3bt2Nw9c470CPpakpsUawQxxIWKxqFBdixwBjknkn3NeS+J/Ct03xf8NWVv4k8R2ulanb3dzd2UWpzBHeHaQFO7Kg7xkDHTjFAz1yl2n0rG8SaHDqfh+ezN1qFr5ULNFPa3UkUqMqHB3qct+OQe+a8I/Zytr34k6RrV74l8S+J7uS0uY4YhHq08QUFMn7rDJzRYD6PoryXxj4N8ceDLGbxB4D8W6vf/Y1Ms2i6xL9sjnjHLCNm+cNjtnnsQa6T4SfFPT/ip4cOo28ItL+2YRXtpu3eU5GQynujc4PsR2oA7bBorx/9pg32jeBJPEmj6xq2mahb3EEObS9kjR0ZiCCgO3POc4zxXR/BO1lPw80XV7zUdS1C/wBSs457ia9u5JsscnChiQo57Ae9AHemlClugJrzb4v/ABUl8EDTtB0G1j1DxTrTiKyt35SIFtokcdxngDvg9hVnS/hOlxaLL4x17WvEGqyDM0n2+W3gjbuIoomVVUds5NAHfcg4PWlrwv4gW3i74HLF4q8M61qGs+GllWO/0fVZ2uPIDHAaORssqk8deCRnI6eteDvFum+OfDdl4g0lybW7Tdtb70bA4ZG9wQRQBtYFFFFACGvm74/6fP8ADn4n+Gvijp0Z8uSRYbwL0Z0GCD/vxEj/AIDX0jXIfFvwYPH3w/1bQ1UG6aLzrQn+GdPmT8/u/RjQmBxf7S1hpnin4TRapbyebPHNBcaY0a7mnMmBsUDk7kJP/Afar37NXiXT9a+E1gkWyGXTGkt7zLZ/ebi5kJP94NuJ9c+lcV+zbean44stJs9Wgb+z/BXmrEZOfOuJcrGCP+mUZkH/AAJa5qTRtb+HnxX8QfDfQkdNP8ZIsduynH2eGRstIP8AcTz0/AUxHvHwsgOqW2reM5lIl8SXhuIN3VbOP93br+Kgv/wOt/xn/wAidr3/AGDbn/0U1aVjZQabZW9laxiK3to1hiQdFRQAB+QFZnjUqvgzxAzMFVdNuSSegHlNSGfHPhPxd4n8OfBqaKw0p5fD0+tbNUu45tryIY4824x80auBgv7gCvsLwJruh+JPCWm6l4bEUelvCqQwxqF+z7RgxFR0K9MV47+yno9hrnwm13SdRgjurS61CSKeF+jK0Mf5ex9RXLaNqup/sv8AxJl0PVJJ7rwdq7eZHNjO1c4EoH99OFcDqMH0pgfVOcV88/Ff4R+MNB8bzfEn4bTyteSnzbuziwZN2MMVU8SI2MlOueRnt9A2V1b6hbQXdrNHcW06h45YmDJIp5BBHUVxnwy+IkPi9ta0i7uIv7b0XULm1nhGFZ4llYRyBfTbgH3HvSA474VftI2Xi7UYvDXiey/sXX3byUOCIZ5P7mG5jc/3T19e1e0V88ftNeFbLUfFXgyTRoUTxVf3oiAhGJJYlKlZGx/db+I9s+lfRJGO+ff1oA8x/aTH/FmtePvb/wDo9KufAD/kjvhj/r2f/wBGvVH9pR1X4N64CQNz26jPc+cnFXv2fSG+DnhkqQwEEinHYiV+KOgHoNfOlwf+MyYB/wBOo/8ASM19F182/FXzfhx+0PoHj6+ik/sS9VIZZ1UkRkRmJwfcKVfHcZx0oQH0lXC+IyB8YPBXr/Z+qfyhrtLS/tNQs472yuYbm1lUOk0ThkZfUEcVwVleweM/i3FqGlyLc6Z4Z0+e0lu4zmOS7nZMxK3RiiJlsdCwFAHd6hzp91/1xf8A9BNeBfsaj/imfEuf+f8Ai/8ARde+6jtXTrt2OFWCQknsNpr5/wD2N7iNtB8TW6upkF5C+wHnaYyM49OKYH0TnBHFfLv7Pe/Svj14z0ezJFgFu1KL90CO5AT8skfjXvHxB+I2jfDzRZb3UJ0e9ZStnYIczXUv8Kqo5xnGT0ArgP2dPhjqvhW31TxZ4liaHW9eff5DjDwxFi53DszMc47ADvmkBe/ajXPwfv8A/r8tf/RldR8GwB8J/CeP+gbF/KuU/anlEfwevckAteWwGe535/kDXUfBV/M+EnhNgQR/Z0QyPUcGgDxa9u21D9si2jvTlLV1jgVugC2hZcf8CYn6mvp7k187ftA+D9V8K+NtI+LWhWrXK2LxHUI0GShjOA5x/CyfIT2wPWvcfCfizSPHGh22taFdJdWk6g/Kfmibujj+Fh0INMCr8RtPg1bwD4jsrkAxS6bcZz2IjJB/AgGvIv2ObueXwXrlq5Jgg1BXiz0BeMbgP++Qfxrtfjv4yi0PwddeH7HddeItejawsbCAbpn3/Kz7RzgKTz64q58Efh3J8NPAdtpN2UbUbhzdXpU5CysANgPcKoUZ9QaQHfUUmaKACjpzRRQBnaJ4d0rw4l1HpNjFZpeXL3k4jz+8mf7zH646dKW48PaVd67Z69PYxPqdlDJBb3JzujR8bgO3OPwyfU1oUtABWV4i8L6P4ssxZa1aG8tQSTCZXRX/AN4Kw3D2Oa1KWgDmvDfw18JeELo3egaLHpsrfe8iaQK/BHzLuw3U9RxVvxR4M8PeNbSKz8RaTb6lbwyebGkwPyNjGQQQRxW11NcXH8U7MRSXt1oWs2ujx3clk+qssTQI6SmIswVy6pvGNxXA6nAoA2/DPg3QPBlvJb6Bp4sIJMZiSaRkGPRWYhevbGaydd+E/g3xDqv9sXWjLBqmdxvrGaS1nY9yXjZST7mrWueMpNL16PQ7PQNU1i8e1N4ws2hVUj37OTI6859M0/VPFzaWmkwnRNQuNU1Xf5Gmo0QkXYu59zM4QbQR0Y5J4zQA7w/8PvDfhi8k1DTtO/4mEq7HvrmV7i4ZfTzJCzAewOK6Cudm8b2cGg2esT2Go24ur2KwNtPEEmhleYRYYE4wGPUEgjkZpus+MTp+rnR9N0bUdb1COFbmeGz8tRbxsSFLtIyrlirYUEk4J6UAS+JPAPhnxiytr+lrqITG2OWaTywRnB2BgueTzjNP8NeBvDng1XXQNNXT0cENHHNIY+SCTsLFQeOuM1S1r4jaVoXhC28U3NpqTWc8scJhFuRcRMzFTujOD8pByBnpxmtK38T2N5rsekWzNM02nrqUc6YMTws+0YOeSevpigDXqpq2jabr+ny6dq1hbX9nMPnguIw6N+B7+9U/EniSDw1b2jva3F7c3tytna2tvtDzSsCwGWIVRhWJJPaq0Piq5u9JmvIPDesG8t5zbS6c4iSYMMZKsziNlwQQysQfqCKAOZT9nv4cQys0WhzpExybdb+4EJ+qb8EV3elaTYaHYQ6fpdlb2NnANscEEYREHsBXPaH8QotX8L3viaTQtVsdNtrWS7V5zCWnVAxYKFckEbT97Fatz4ntLeTQY2inJ1xylvgD5CIWl+fn+6pHGeaALGu6DpviTT20/Vbdrm1c5aISugfjGDtIyOeh4rkofgX8ObZ/NtfC8FtJjG+CeaNsfVXFT33xNisLzWE/4RzXLmx0WbyL2/t0ieOIiNZGbZv8xgFcE4U966BvEtiNS0axjLznWIpZ7aaPBjKIitknPcOMYoAo6F8OvCXhm8+26VoFjb3h/wCXpkMk3/fxyW/WukzmuQ1T4kW1jNqJtdD1jUrDSXMV/f2kaGKBlGXAUsHkKA/NsBx05IxXU2l1BfWsN3bSrNBOiyxyIch1YZBHsQaBGB4n+HXhbxnMkviDSU1IxgBFmmk2LjPIQMFzyecZq14Z8G6D4Oge30Gw+wwP1hSaRoxznhWYhevYDNbWaKBjXUSKUcBlYYIIyCPQ1xcnwZ8EfbpL+z0mXSrmU5kk0u7ms9/1ETKP0rtaKAMDw94C8M+FrqS90rSYYr2UYkvJWaa4cehlclse2a6CkooAWikooAKKdto20ANop233o20BcTFFLijFACA4IzXlT+GfFt34V1PwV/YkNra6je3hl1SW8RkS2muHkJSNcsX2NgA4APU8V6ttoxQB514z8I3Oo+M7PVP+Eal12wj0s2myLUBbPHJ5u7Jy6kjbWh4o0afUtF0aGTwfBqdnAv77T2uwt3ZsFARoZt4GRyG+YEggg8EHtcUYzTuI81Xwp4mufA+m6del5r2HW7e9WOe6857e0S6EixtKf9YyRjGec4xk9a0dZ0TWLDxJrGoWOlS6vp+u2sEM6W18LS4tpYgyghyV+RlYcqdwIPBzXc7aMe9IZ53aeFvEkngzw9p2pgXGo2WtxXdx5l0Z8QLcu4/ePy+IyoGeTineC/AuqeFPHV9J+7fw7Hp5t9MO8F4VebzDAV67UJbaf7pA7V6FtoxQBzXjvTrnVdJhto9BsdftvPVrqxuHEbtGAcNE5ICyK2CMkcZ5BqL4daPqmjadeRakLiC3e8aSws7m7+1S2dvtUCNpcnPzB2AycBgMnFdVtox70AcZoPhG9j+Fg8K35S2u5rC4tJCrBxGZN4ByOvDA1n6TpvijVdU8KJq2iRaXB4dDvPP9rSYXUvkGFREq8hfmLEtgjAGK9DIzRtoA87k0vxdY3fi+z0zQbeVdcvGmttQnvEWGFWt44tzoMucFGOAOeORWjbeELrSdW8ExWZE1hoFjcWcszsAxzDGiHHfJQ9Oldnj3o20CPOodK8W+HLXXdD0vRbfUbfUru6ubLUHu0jS3+0EswmQ/MdjM2NoO4YHFdn4d0aPw74f0zRopDKlhaxWqyMMF9iBc/jitLHvRigYmKKXFG2gBDSU7b70bfegLjaKdt96NtADaKXbRQA6iiigQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/2Q==" alt="Logo WK Studio">
+      <p><b>Dibuat oleh WK Studio</b>Studio desain di balik RacikKilat. Dirancang supaya masak harian terasa lebih seru.</p>
+    </div>
+    <p class="note">Kalori dan waktu adalah perkiraan untuk 1 porsi. Garam, minyak, gula, merica, dan air dianggap selalu ada.</p>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+
+<script>
+// Isi dengan URL Cloudflare Worker kamu (BUKAN API key). Panduan: README.md
+const AI_URL="";
+const P={sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',download:'<path d="M12 15V3m0 12-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',loader:'<path d="M21 12a9 9 0 1 1-6.2-8.6"/>',zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',plus:'<path d="M5 12h14M12 5v14"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',dice:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',chef:'<path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.46.32-.84.73-1.04a4 4 0 0 0-2.13-7.59 5 5 0 0 0-9.19 0 4 4 0 0 0-2.13 7.59c.41.2.73.58.73 1.04V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/>',check:'<path d="M20 6 9 17l-5-5"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/>',cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'};
+const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"${s?` style="${s}"`:''}>${P[n]}</svg>`;
+const $=id=>document.getElementById(id);
+$('lg').innerHTML=ic('zap','width:22px;height:22px');$('hi').innerHTML=ic('heart');$('zi').innerHTML=ic('zap');$('di').innerHTML=ic('dice');
+
+const R=[
+{n:'Telur Kecap Daun Bawang',b:['telur','kecap','daun bawang'],t:10,k:230,s:['Cincang daun bawang, sisihkan bagian hijaunya.','Goreng telur setengah matang dengan sedikit minyak.','Tuang 2 sdm kecap dan daun bawang putih, aduk 1 menit.','Taburi daun bawang hijau, sajikan dengan nasi hangat.']},
+{n:'Tahu Telur Kecap',b:['tahu','telur','kecap','daun bawang'],t:15,k:290,s:['Potong tahu dadu, goreng sampai kuning kecokelatan.','Kocok telur, tuang ke wajan, orak-arik bersama tahu.','Masukkan kecap dan sedikit air, masak sampai meresap.','Tabur irisan daun bawang, angkat.']},
+{n:'Nasi Goreng Kampung',b:['nasi','telur','kecap','bawang merah','cabai'],t:12,k:460,s:['Haluskan bawang merah dan cabai, tumis sampai harum.','Masukkan telur, orak-arik.','Tambah nasi dan kecap, aduk api besar 3 menit.','Koreksi rasa dengan garam, sajikan panas.']},
+{n:'Tempe Orek Kecap',b:['tempe','kecap','cabai','bawang merah'],t:15,k:270,s:['Potong tempe tipis memanjang, goreng setengah kering.','Tumis irisan bawang merah dan cabai.','Masukkan tempe dan kecap, aduk sampai mengkilap.']},
+{n:'Tumis Kangkung Bawang Putih',b:['kangkung','bawang putih','cabai'],t:8,k:90,s:['Tumis bawang putih dan cabai sampai wangi.','Masukkan kangkung, api besar.','Beri garam dan sedikit air, masak 2 menit saja biar tetap renyah.']},
+{n:'Mie Goreng Telur Kilat',b:['mie','telur','kecap','kol','daun bawang'],t:12,k:490,s:['Rebus mie sampai al dente, tiriskan.','Tumis kol dan telur orak-arik.','Masukkan mie dan kecap, aduk rata.','Taburi daun bawang.']},
+{n:'Sup Ayam Bening',b:['ayam','wortel','kentang','daun bawang'],t:30,k:320,s:['Rebus ayam dengan air sampai empuk, buang buihnya.','Masukkan kentang dan wortel potong dadu.','Beri garam dan merica, masak sampai sayur empuk.','Tabur daun bawang sebelum diangkat.']},
+{n:'Ayam Kecap Bawang Putih',b:['ayam','kecap','bawang putih'],t:25,k:390,s:['Potong ayam kecil-kecil, lumuri garam.','Tumis bawang putih cincang, masukkan ayam.','Tuang kecap dan 100 ml air, masak sampai berkuah kental.']},
+{n:'Omelet Tomat Keju',b:['telur','tomat','keju','daun bawang'],t:10,k:270,s:['Kocok telur dengan garam dan irisan daun bawang.','Tuang ke wajan, tata tomat dan keju di atasnya.','Lipat dua saat bagian bawah matang.']},
+{n:'Perkedel Kentang',b:['kentang','telur','daun bawang'],t:25,k:240,s:['Rebus dan haluskan kentang.','Campur telur, daun bawang, garam, merica.','Bentuk bulat pipih, goreng sampai keemasan.']},
+{n:'Capcay Kuah Sederhana',b:['sawi','wortel','bakso','bawang putih'],t:15,k:190,s:['Tumis bawang putih, masukkan bakso iris.','Tambah wortel, air, lalu sawi.','Kentalkan dengan sedikit larutan maizena jika ada.']},
+{n:'Tahu Goreng Sambal Tomat',b:['tahu','tomat','cabai','bawang merah'],t:15,k:210,s:['Goreng tahu sampai kering di luar.','Ulek tomat, cabai, bawang merah, tumis sebentar.','Sajikan tahu dengan sambal di atasnya.']},
+{n:'Sandwich Telur Keju',b:['roti','telur','keju'],t:7,k:350,s:['Dadar atau ceplok telur, beri sedikit garam.','Susun telur dan keju di antara roti.','Panggang di wajan sampai keju meleleh.']},
+{n:'Sarden Tumis Pedas',b:['sarden','tomat','cabai','bawang merah'],t:10,k:300,s:['Tumis bawang merah, cabai, dan tomat.','Masukkan sarden beserta sedikit sausnya.','Masak 3 menit, sajikan dengan nasi.']},
+{n:'Sayur Bayam Jagung Bening',b:['bayam','jagung','bawang putih'],t:10,k:80,s:['Didihkan air dengan bawang putih geprek.','Masukkan jagung pipil, masak 5 menit.','Masukkan bayam, garam, angkat setelah layu.']},
+{n:'Pisang Goreng Madu Keju',b:['pisang','keju','tepung'],t:15,k:330,s:['Campur tepung dengan air jadi adonan kental.','Celup pisang, goreng sampai keemasan.','Parut keju di atasnya selagi panas.']}
+];
+const SUG=['telur','tahu','kecap','daun bawang','tempe','ayam','kentang','tomat','nasi','mie','cabai','bawang merah','kangkung','keju'];
+const AL={'daunbawang':'daun bawang','bawang daun':'daun bawang','bawput':'bawang putih','bawang bombay':'bawang merah','cabe':'cabai','lombok':'cabai','kecap manis':'kecap','telor':'telur','indomie':'mie','mi':'mie','mie instan':'mie','tomat merah':'tomat'};
+let sel=[],cur=[],filt='all',favs=[];
+try{favs=JSON.parse(localStorage.getItem('rk-fav')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('rk-fav',JSON.stringify(favs))}catch(e){}$('fc').textContent=favs.length};
+
+function hint(m,s){const h=$('hint');h.textContent=m;h.classList.remove('shake');if(s){void h.offsetWidth;h.classList.add('shake')}}
+function draw(){
+  document.querySelectorAll('.tag').forEach(e=>e.remove());
+  sel.forEach(v=>{const t=document.createElement('span');t.className='tag';t.innerHTML=`${v}<button aria-label="Hapus ${v}">${ic('x','width:13px;height:13px')}</button>`;t.querySelector('button').onclick=()=>{sel=sel.filter(x=>x!==v);draw()};$('field').insertBefore(t,$('inp'))});
+  $('cnt').textContent=sel.length<3?`Baru ${sel.length} dari 4 bahan, idealnya 3-4`:`${sel.length} dari 4 bahan, siap diracik`;
+  $('dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<sel.length?'on':''}"></i>`).join('');
+  $('go').disabled=sel.length<2;
+  $('sug').innerHTML=SUG.map(s=>`<button data-s="${s}" ${sel.includes(s)||sel.length>=4?'disabled':''}>${ic('plus','width:14px;height:14px')}${s}</button>`).join('');
+  $('sug').querySelectorAll('button').forEach(b=>b.onclick=()=>add(b.dataset.s));
+}
+function add(raw){
+  let v=raw.trim().toLowerCase().replace(/[<>&"'`]/g,'').replace(/\s+/g,' ');if(!v)return;v=AL[v]||v;
+  if(sel.includes(v)){hint('Bahan itu sudah ada.',1);return}
+  if(sel.length>=4){hint('Maksimal 4 bahan. Hapus satu dulu untuk menambah.',1);return}
+  sel.push(v);hint('');$('inp').value='';draw();
+}
+$('inp').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();add($('inp').value)}else if(e.key==='Backspace'&&!$('inp').value&&sel.length){sel.pop();draw()}});
+$('dice').onclick=()=>{sel=[...SUG].sort(()=>Math.random()-.5).slice(0,3);hint('');draw();racik()};
+$('go').onclick=racik;
+
+function match(){
+  return R.map(r=>{const have=r.b.filter(x=>sel.some(s=>x.includes(s)||s.includes(x)));return{r,have,miss:r.b.filter(x=>!have.includes(x)),p:have.length/r.b.length}})
+   .filter(m=>m.have.length>0).sort((a,b)=>b.p-a.p||a.miss.length-b.miss.length||a.r.t-b.r.t);
+}
+function racik(){
+  if(sel.length<2)return;
+  const o=$('out');o.hidden=false;
+  $('res').innerHTML=`<div class="pan">${ic('chef')}<span>Lagi meracik dari ${sel.join(', ')}...</span></div>`;
+  $('go').disabled=true;o.scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{cur=match();filt='all';document.querySelectorAll('#pills button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'));$('go').disabled=sel.length<2;list()},1000);
+}
+document.querySelectorAll('#pills button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('#pills button').forEach(x=>x.classList.toggle('on',x===b));list()});
+
+function list(){
+  const L=cur.filter(m=>filt==='fast'?m.r.t<=15:filt==='light'?m.r.k<=250:filt==='veg'?!m.r.b.some(x=>MEAT.some(y=>x.includes(y))):true);
+  $('ot').textContent=cur.length?`${L.length} ide masakan untukmu`:'Hasil racikan';
+  if(!L.length){$('res').innerHTML=`<div class="empty">${ic('search','width:34px;height:34px')}<p style="margin-top:8px">${cur.length?'Tidak ada resep untuk filter ini. Coba pilih Semua.':'Belum ada resep yang cocok. Coba tambah bahan seperti telur, tahu, atau nasi.'}</p></div>`;return}
+  $('res').innerHTML='<div class="grid">'+L.map((m,i)=>{const r=m.r,f=favs.includes(r.n);
+   return `<article class="card" style="animation-delay:${i*70}ms"><div class="top2"><h3>${r.n}</h3><button class="hb ${f?'on':''}" data-n="${r.n}" aria-label="Simpan ${r.n} ke favorit" aria-pressed="${f}">${ic('heart')}</button></div>
+   <div class="stats"><span class="st">${ic('clock')}${r.t} menit</span><span class="st">${ic('flame')}${r.k} kkal</span></div>
+   <div class="mt" title="Kecocokan"><i style="width:0" data-w="${Math.round(m.p*100)}"></i></div>
+   <p class="lbl">${m.miss.length?`Kurang: <b>${m.miss.join(', ')}</b>`:'<b>Semua bahan sudah lengkap</b>'}</p>
+   <button class="see" data-n="${r.n}">${ic('book')}Lihat resep</button></article>`}).join('')+'</div>';
+  requestAnimationFrame(()=>document.querySelectorAll('.mt i').forEach(e=>e.style.width=e.dataset.w+'%'));
+  document.querySelectorAll('.hb').forEach(b=>b.onclick=()=>{toggleFav(b.dataset.n);b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))});
+  document.querySelectorAll('.see').forEach(b=>b.onclick=()=>open(b.dataset.n));
+}
+function toggleFav(n){favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];save()}
+function open(n){
+  const r=R.find(x=>x.n===n),m=cur.find(x=>x.r===r)||{have:[],miss:[]};
+  $('dlg').innerHTML=`<div class="dh"><button class="cl" aria-label="Tutup" id="cl">${ic('x')}</button><h3>${r.n}</h3><div class="stats"><span class="st">${ic('clock')}${r.t} menit</span><span class="st">${ic('flame')}${r.k} kkal</span></div></div>
+  <div class="db"><h4>Bahan</h4><div class="ings">${r.b.map(x=>`<span class="${m.have.includes(x)?'have':''}">${x}</span>`).join('')}</div>
+  <h4>Langkah masak</h4><div class="prog"><i id="pg"></i></div><ol class="steps">${r.s.map((s,i)=>`<li><label><input type="checkbox" data-i="${i}"><span>${s}</span></label></li>`).join('')}</ol>
+  <div class="done" id="dn">${ic('check')}Selesai! Selamat makan.</div><button class="share" id="sh">${ic('share')}Bagikan resep</button></div>`;
+  const cs=[...$('dlg').querySelectorAll('input')];
+  cs.forEach(c=>c.onchange=()=>{const d=cs.filter(x=>x.checked).length;$('pg').style.width=d/cs.length*100+'%';$('dn').classList.toggle('show',d===cs.length)});
+  $('cl').onclick=()=>$('dlg').close();
+  $('sh').onclick=async()=>{const tx=`${r.n} (${r.t} menit, ${r.k} kkal)\nBahan: ${r.b.join(', ')}\n${r.s.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n\nDiracik di RacikKilat - WK Studio`;try{if(navigator.share)await navigator.share({title:r.n,text:tx});else{await navigator.clipboard.writeText(tx);toast('Resep disalin')}}catch(e){}};
+  $('dlg').showModal();
+}
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('fb').onclick=()=>{
+  if(!favs.length){hint('Belum ada favorit. Tekan ikon hati di kartu resep.',1);window.scrollTo({top:0,behavior:'smooth'});return}
+  sel=[];cur=favs.map(n=>R.find(r=>r.n===n)).filter(Boolean).map(r=>({r,have:[],miss:[],p:1}));draw();$('out').hidden=false;filt='all';list();$('ot').textContent='Resep favoritmu';$('out').scrollIntoView({behavior:'smooth'});
+};
+const MEAT=['ayam','bakso','sarden','ikan','sosis','daging','udang'];
+const clean=x=>String(x==null?'':x).replace(/[&<>"'`]/g,'').slice(0,200);
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+try{JSON.parse(localStorage.getItem('rk-ai')||'[]').forEach(r=>R.push(r))}catch(e){}
+const aib=$('aib'),aiLbl=()=>{aib.disabled=false;aib.innerHTML=ic('sparkle')+'Minta ide dari Chef AI'};
+if(AI_URL){aib.hidden=false;aiLbl()}
+aib.onclick=async()=>{
+  if(sel.length<2){toast('Isi minimal 2 bahan dulu');return}
+  aib.disabled=true;aib.innerHTML=ic('loader','animation:spin 1s linear infinite')+'Chef AI lagi mikir...';
+  try{
+    const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);
+    const res=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bahan:sel}),signal:c.signal});clearTimeout(to);
+    if(!res.ok)throw 0;const arr=await res.json();if(!Array.isArray(arr))throw 0;
+    const nw=arr.slice(0,3).map(a=>({n:clean(a.n)+' (AI)',b:(Array.isArray(a.b)?a.b:[]).slice(0,10).map(x=>clean(x).toLowerCase()),t:Math.max(1,parseInt(a.t)||15),k:Math.max(1,parseInt(a.k)||300),s:(Array.isArray(a.s)?a.s:[]).slice(0,10).map(clean),ai:1})).filter(r=>r.b.length&&r.s.length);
+    if(!nw.length)throw 0;
+    nw.forEach(r=>{if(!R.some(x=>x.n===r.n))R.push(r)});
+    try{localStorage.setItem('rk-ai',JSON.stringify(R.filter(r=>r.ai).slice(-30)))}catch(e){}
+    const rr=nw.map(r=>R.find(x=>x.n===r.n)),m=rr.map(r=>{const have=r.b.filter(x=>sel.some(s=>x.includes(s)||s.includes(x)));return{r,have,miss:r.b.filter(x=>!have.includes(x)),p:have.length/r.b.length}});
+    cur=[...m,...cur.filter(x=>!rr.includes(x.r))];filt='all';
+    document.querySelectorAll('#pills button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'));list();toast('Ide dari Chef AI sudah masuk');
+  }catch(e){toast('Chef AI lagi sibuk. Resep bawaan tetap bisa dipakai.')}
+  aiLbl();
+};
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('ib').hidden=false;$('ib').innerHTML=ic('download')+'Pasang'});
+$('ib').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('ib').hidden=true};
+$('ab').innerHTML=ic('plus');$('ab').onclick=()=>add($('inp').value);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+save();draw();
+</script>
+</body>
+</html>
